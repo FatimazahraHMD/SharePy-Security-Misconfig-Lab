@@ -1,0 +1,21 @@
+id: sharepy-debug-exposed
+info:
+  name: SharePy Debug Endpoint Exposed
+  author: fatima-zahra & assia
+  severity: high
+  description: Debug endpoint exposing sensitive information
+  tags: misconfig,debug,exposure
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/debug/info"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        words:
+          - "environment_variables"
+          - "database_url"
+        condition: and

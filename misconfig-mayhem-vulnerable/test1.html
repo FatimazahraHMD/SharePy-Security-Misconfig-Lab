@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <title>M7 - Exploit CORS sur /docs</title>
+</head>
+<body>
+
+<h2>Exploit M7 – Lecture de /docs (Swagger)</h2>
+<p>Ce fichier est un site externe qui lit la page Swagger FastAPI</p>
+
+<button onclick="attack()">Lancer l'attaque</button>
+
+<hr>
+
+<pre id="result" style="white-space: pre-wrap; max-height: 400px; overflow:auto;"></pre>
+
+<script>
+function attack() {
+  fetch("http://localhost:8000/docs")
+    .then(response => response.text())
+    .then(data => {
+      document.getElementById("result").textContent = data;
+    })
+    .catch(error => {
+      document.getElementById("result").textContent = error;
+    });
+}
+</script>
+
+</body>
+</html>

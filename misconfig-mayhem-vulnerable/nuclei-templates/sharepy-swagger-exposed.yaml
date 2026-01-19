@@ -1,0 +1,20 @@
+id: sharepy-swagger-exposed
+info:
+  name: SharePy Swagger Documentation Exposed
+  author: fatima-zahra & assia
+  severity: medium
+  description: API documentation publicly accessible
+  tags: misconfig,exposure,swagger
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/docs"
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        words:
+          - "Swagger UI"
+          - "FastAPI"
+        condition: or

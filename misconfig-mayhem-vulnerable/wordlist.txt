@@ -1,0 +1,14 @@
+admin
+password
+123456
+secret
+changeme
+admin123
+sharepy
+password123
+secret123
+adminpassword
+*******
+adminpassword123
+GDNC
+

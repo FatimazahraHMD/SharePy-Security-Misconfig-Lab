@@ -1,0 +1,24 @@
+id: sharepy-cors-wildcard
+info:
+  name: SharePy CORS Wildcard Misconfiguration
+  author: fatima-zahra & assia
+  severity: high
+  description: CORS configured to allow all origins with credentials
+  tags: misconfig,cors,security
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}/"
+    headers:
+      Origin: "http://evil.com"
+    matchers-condition: and
+    matchers:
+      - type: status
+        status:
+          - 200
+      - type: word
+        part: header
+        words:
+          - "access-control-allow-origin: *"
+          - "access-control-allow-credentials: true"
+        condition: and
