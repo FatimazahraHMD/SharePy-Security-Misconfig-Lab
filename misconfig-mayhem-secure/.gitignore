@@ -1,0 +1,29 @@
+# Secrets et variables d'environnement
+.env
+
+# Fichiers Python compilés
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Dossier des fichiers uploadés (ne pas versionner les fichiers users)
+uploads/*
+!uploads/.keep   # Optionnel : si tu veux garder le dossier vide dans Git
+
+# Rapports ZAP et fichiers temporaires
+zap-report-*.html
+
+# Templates Nuclei custom (pas obligatoires à versionner)
+nuclei-templates/
+
+# Fichiers de test temporaires
+test*.html
+wordlist.txt
+jnn
+
+# Logs et autres fichiers temporaires
+*.log
+*.tmp
+fail2ban/db/
+fail2ban/*.sqlite3
